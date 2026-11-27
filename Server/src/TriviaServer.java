@@ -11,6 +11,7 @@ public class TriviaServer {
     private volatile boolean running;
 
     private Question currentQuestion;
+    private questionBank questionBank = new questionBank();
 
 
 
@@ -77,7 +78,70 @@ public class TriviaServer {
 
 
 
+    void processMessage( ) throws IOException {
+        String message = player1Handler.getMessage();
+        message = message.toLowerCase().trim();
 
+        String[] packetData = message.split(",",3);
+        String command = packetData[0];
+
+        System.out.println("Message: " + message);
+
+        switch (command) {
+            case "hello":
+                System.out.println("hello");
+                break;
+
+            case "nwq":
+                System.out.println("nwq");
+                player1Handler.sendNewQuestion();
+                player2Handler.sendNewQuestion();
+                break;
+
+            case "ans":
+                System.out.println("ans");
+
+                switch(packetData[1]) {
+                    case "a":
+                        checkAnswer(0);
+                        break;
+                    case "b":
+                        checkAnswer(1);
+                        break;
+                    case "c":
+                        checkAnswer(2);
+                        break;
+                    case "d":
+                        checkAnswer(3);
+                        break;
+                }
+                break;
+
+            default:
+                break;
+
+        }
+    }
+
+
+
+    public void checkAnswer(int choice){
+        try {
+            System.out.println("check answer");
+            if (questionBank.getCurrentQuestion().checkAnswer(choice)) {
+                player1Handler.send("Correct");
+                player1Handler.send("Correct");
+            } else {
+                player1Handler.send("False");
+                player1Handler.send("False");
+            }
+
+        }catch (Exception e){
+
+        }
+
+
+    }
 
 }
 

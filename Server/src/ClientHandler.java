@@ -11,6 +11,7 @@ public class ClientHandler implements Runnable {
     private PrintWriter out;
     private volatile boolean connected;
     private questionBank questionBank = new questionBank();
+    private volatile String message;
 
     public ClientHandler(Socket socket, int playerID) throws IOException {
         this.socket = socket;
@@ -33,7 +34,7 @@ public class ClientHandler implements Runnable {
                     break;
                 }
 
-                processMessage(message);
+                processMessage();
             }
 
 
@@ -48,9 +49,14 @@ public class ClientHandler implements Runnable {
     }
 
 
-    void processMessage(String message) throws IOException {
-        message = message.toLowerCase().trim();
+    public String getMessage() {
+        return message;
+    }
 
+
+    void processMessage() throws IOException {
+        message = message.toLowerCase().trim();
+/*
         String[] packetData = message.split(",",3);
         String command = packetData[0];
 
@@ -89,6 +95,8 @@ public class ClientHandler implements Runnable {
                     break;
 
         }
+
+ */
     }
 
 
@@ -130,7 +138,7 @@ public class ClientHandler implements Runnable {
     }
 
 
-
+/*
     public void checkAnswer(int choice){
         System.out.println("check answer");
         if (questionBank.getCurrentQuestion().checkAnswer(choice)) {
@@ -143,5 +151,5 @@ public class ClientHandler implements Runnable {
 
 
     }
-
+*/
 }
