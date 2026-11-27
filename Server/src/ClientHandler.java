@@ -53,7 +53,7 @@ public class ClientHandler implements Runnable {
 
         String[] packetData = message.split(",",2);
         String command = packetData[0];
-
+    System.out.println("Message: " + message);
 
         switch (command) {
             case "hello":
