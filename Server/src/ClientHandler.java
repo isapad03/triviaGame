@@ -59,8 +59,6 @@ public class ClientHandler implements Runnable {
             case "hello":
                 System.out.println("hello");
                 break;
-                default:
-                    break;
 
             case "nwq":
             System.out.println("nwq");
@@ -69,7 +67,6 @@ public class ClientHandler implements Runnable {
 
             case "ans":
                 System.out.println("ans");
-
 
                 switch(packetData[1]) {
                     case "a":
@@ -86,6 +83,9 @@ public class ClientHandler implements Runnable {
                                     break;
                 }
                 break;
+
+                default:
+                    break;
 
         }
     }
