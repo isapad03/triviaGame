@@ -60,14 +60,15 @@ public class TriviaServer {
             p1Thread.start();
             player1Handler.send("Welcome player 1!");
             System.out.println("New connection established!");
-        }
-
-        if(player2Handler == null) {
+        } else if(player2Handler == null) {
             player2Handler = new ClientHandler(socket,1);
             Thread p2Thread = new Thread(player2Handler);
             p2Thread.start();
             player2Handler.send("Welcome player 2!");
             System.out.println("New connection established!");
+        }else{
+            System.out.println("Connection already established!");
+            socket.close();
         }
 
 
