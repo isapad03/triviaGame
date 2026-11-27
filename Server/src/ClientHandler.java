@@ -85,7 +85,7 @@ public class ClientHandler implements Runnable {
                                     checkAnswer(3);
                                     break;
                 }
-
+                break;
 
         }
     }
@@ -131,7 +131,7 @@ public class ClientHandler implements Runnable {
 
 
     public void checkAnswer(int choice){
-
+        System.out.println("check answer");
         if (questionBank.getCurrentQuestion().checkAnswer(choice)) {
             out.println("Correct");
         }else{

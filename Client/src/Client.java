@@ -61,6 +61,7 @@ private gameUI ui;
 
     public void sendMessage(String command,String data){
        Packet packet = new Packet(command,data);
+       out.println(packet.getPacketData());
 
     }
 
