@@ -6,7 +6,8 @@ public class TriviaServer {
     private static final int PORT = 5000;
 
     private ServerSocket serverSocket;
-    private ClientHandler clientHandler;
+    private ClientHandler player1Handler;
+    private ClientHandler player2Handler;
     private volatile boolean running;
 
     private Question currentQuestion;
@@ -53,12 +54,23 @@ public class TriviaServer {
 
 
     public void newConnection(Socket socket) throws IOException {
-        if(clientHandler == null) {
-            clientHandler = new ClientHandler(socket,1);
-            Thread p1Thread = new Thread(clientHandler);
+        if(player1Handler == null) {
+            player1Handler = new ClientHandler(socket,0);
+            Thread p1Thread = new Thread(player1Handler);
             p1Thread.start();
-            clientHandler.send("Welcome player!");
+            player1Handler.send("Welcome player 1!");
+            System.out.println("New connection established!");
         }
+       /*
+        if(player2Handler == null) {
+            player2Handler = new ClientHandler(socket,1);
+            Thread p2Thread = new Thread(player2Handler);
+            p2Thread.start();
+            player2Handler.send("Welcome player 2!");
+            System.out.println("New connection established!");
+        }
+
+        */
     }
 
 

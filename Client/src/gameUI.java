@@ -17,7 +17,7 @@ public class gameUI extends Application {
     protected VBox answerBox;
     protected Game game;
 
-    protected TextArea question;
+    protected Label question;
     protected Button optionA;
     protected Button optionB;
     protected Button optionC;
@@ -79,14 +79,16 @@ public class gameUI extends Application {
         panel = new VBox(15);
         answerBox = new VBox(10);
 
-        question = new TextArea();
+        question = new Label();
+        question.setWrapText(true);
+        question.setMaxWidth(Double.MAX_VALUE);
         optionA = new Button("A: ");
         optionB = new Button("B: ");
         optionC = new Button("C: ");
         optionD = new Button("D: ");
         answerButton = new Button("Answer");
 
-        question.setEditable(false);
+
         question.setWrapText(true);
         question.setPrefHeight(250);
 
@@ -101,10 +103,11 @@ public class gameUI extends Application {
             }
         });
 
-        optionA.setOnAction(e -> response = 0);
-        optionB.setOnAction(e -> response = 1);
-        optionC.setOnAction(e -> response = 2);
-        optionD.setOnAction(e -> response = 3);
+        optionA.setOnAction(e -> game.sendMessage("ans","A"));
+        optionB.setOnAction(e -> game.sendMessage("ans","B"));
+        optionC.setOnAction(e -> game.sendMessage("ans","C"));
+        optionD.setOnAction(e -> game.sendMessage("ans","D"));
+        answerButton.setOnAction(e -> {game.sendMessage("nwq");});
 
         Button menuButton = new Button("Main Menu");
         menuButton.setOnAction(e -> showScreen(buildMainScreen()));
@@ -135,8 +138,9 @@ public class gameUI extends Application {
     // Set the current question
     public void setQuestion(String questionData) {
 
-String[] questionDataArr = questionData.split("|");
-
+String[] questionDataArr = questionData.split("\\|",-1);
+System.out.println("Processed");
+            System.out.println(questionDataArr);
         if (questionDataArr != null) {
             question.setText(questionDataArr[0]);
 
@@ -174,7 +178,7 @@ String[] questionDataArr = questionData.split("|");
 
         Thread connectionThread = new Thread(() -> {
             try {
-                game.connectServer(serverIP);
+                game.connectServer(serverIP,this);
             } catch (Exception e) {
                 e.printStackTrace();
             }

@@ -51,18 +51,41 @@ public class ClientHandler implements Runnable {
     void processMessage(String message) throws IOException {
         message = message.toLowerCase().trim();
 
+        String[] packetData = message.split(",",2);
+        String command = packetData[0];
 
-        switch (message){
+
+        switch (command) {
             case "hello":
                 System.out.println("hello");
                 break;
                 default:
                     break;
 
-            case "nwq":;
+            case "nwq":
             System.out.println("nwq");
             sendNewQuestion();
                 break;
+
+            case "ans":
+                System.out.println("ans");
+
+
+                switch(packetData[1]) {
+                    case "a":
+                        checkAnswer(0);
+                        break;
+                        case "b":
+                            checkAnswer(1);
+                            break;
+                            case "c":
+                                checkAnswer(2);
+                                break;
+                                case "d":
+                                    checkAnswer(3);
+                                    break;
+                }
+
 
         }
     }
@@ -100,6 +123,21 @@ public class ClientHandler implements Runnable {
 
         Packet packet = new Packet("nwq",questionData);
         out.println(packet.getPacketData());
+
+
+
+    }
+
+
+
+    public void checkAnswer(int choice){
+
+        if (questionBank.getCurrentQuestion().checkAnswer(choice)) {
+            out.println("Correct");
+        }else{
+            out.println("False");
+        }
+
 
 
 

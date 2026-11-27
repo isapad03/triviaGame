@@ -5,72 +5,66 @@ import java.util.Scanner;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-
+import javafx.application.Platform;
 import static java.lang.System.in;
 import static java.lang.System.out;
 
 
-public class Client extends gameUI  {
+public class Client  {
 private BufferedReader in;
 private PrintWriter out;
+    private Socket socket;
 private String[] packetData;
 private volatile String message;
+private gameUI ui;
    // public static void main(String[] args) {
-    public Client( String ip){
-        try{
-            Socket socket = new Socket(ip, 5000);
+   public Client(String ip, gameUI ui) {
+       this.ui = ui;
 
-             in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
-             out = new PrintWriter(socket.getOutputStream(), true);
-            Scanner input = new Scanner(System.in);
+       try {
+           socket = new Socket(ip, 5000);
 
+           in = new BufferedReader(
+                   new InputStreamReader(socket.getInputStream())
+           );
 
+           out = new PrintWriter(socket.getOutputStream(), true);
 
-            Thread reciever = new Thread(() -> {
-                try{
+           Thread receiver = new Thread(() -> {
+               try {
+                   String message;
 
+                   while ((message = in.readLine()) != null) {
+                       processMessage(message);
+                   }
 
-                    while((message=in.readLine())!=null){
-                        processMessage(message);
-                    }
-                }catch(IOException e){
-                    System.out.println("disconnected");
+               } catch (IOException e) {
+                   System.out.println("Disconnected");
+               }
+           });
 
-                }
+           receiver.setDaemon(true);
+           receiver.start();
 
-            });
-            reciever.start();
-
-
-            while(true){
-                String command = input.nextLine();
-
-
-
-                if(command.equals("quit")){
-                    break;
-                }
-                out.println(command);
-            }
-
-            socket.close();
-
-        }catch(Exception e){
-
-        }
+       } catch (IOException e) {
+           throw new RuntimeException("Could not connect to server", e);
+       }
+   }
 
 
-
-
+    public void sendMessage(String command){
+        Packet packet = new Packet(command);
+        out.println(packet.getPacketData());
 
     }
 
 
-    public void sendMessage(String message){
-
-        out.println(message);
+    public void sendMessage(String command,String data){
+       Packet packet = new Packet(command,data);
 
     }
+
+
 
     public String getMessage(){
         return message;
@@ -82,11 +76,14 @@ private volatile String message;
     public void processMessage(String message) {
 
         System.out.println(message);
-        packetData = message.split(",");
-
-   if(packetData[0].equals("nwq")){
-       setQuestion(packetData[1]);
+        packetData = message.split(",",2);
+            System.out.println(packetData[0]);
+   if(packetData[0].equals("nwq") && packetData.length > 1){
+       System.out.println("Question recieved");
+       Platform.runLater(()->{ ui.setQuestion(packetData[1]);
+       });
    }
+
 
     }
 
