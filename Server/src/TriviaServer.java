@@ -49,7 +49,7 @@ public class TriviaServer {
 
             Socket socket = serverSocket.accept();
             newConnection(socket);
-            processMessage();
+
 
         }
     }
@@ -57,13 +57,13 @@ public class TriviaServer {
 
     public void newConnection(Socket socket) throws IOException {
         if(player1Handler == null) {
-            player1Handler = new ClientHandler(socket,0);
+            player1Handler = new ClientHandler(socket,0,this);
             Thread p1Thread = new Thread(player1Handler);
             p1Thread.start();
             player1Handler.send("Welcome player 1!");
             System.out.println("New connection established!");
         } else if(player2Handler == null) {
-            player2Handler = new ClientHandler(socket,1);
+            player2Handler = new ClientHandler(socket,1,this);
             Thread p2Thread = new Thread(player2Handler);
             p2Thread.start();
             player2Handler.send("Welcome player 2!");
@@ -79,72 +79,95 @@ public class TriviaServer {
 
 
 
-    void processMessage( ) throws IOException {
-        String message = player1Handler.getMessage();
-        if(message != null) {
-            message = message.toLowerCase().trim();
+    public synchronized void processMessage(
+            String message, ClientHandler sender) throws IOException {
 
-            String[] packetData = message.split(",",3);
-            String command = packetData[0];
+        message = message.toLowerCase().trim();
 
-            System.out.println("Message: " + message);
+        String[] packetData = message.split(",", 3);
+        String command = packetData[0];
 
-            switch (command) {
-                case "hello":
-                    System.out.println("hello");
+        System.out.println("Message: " + message);
+
+        switch (command) {
+
+            case "hello":
+                System.out.println("hello");
+                break;
+
+            case "nwq":
+                System.out.println("nwq");
+                sendNewQuestion();
+                break;
+
+            case "ans":
+                System.out.println("ans");
+
+                if (packetData.length < 2) {
                     break;
+                }
 
-                case "nwq":
-                    System.out.println("nwq");
-                    player1Handler.sendNewQuestion();
-                    player2Handler.sendNewQuestion();
-                    break;
+                switch (packetData[1]) {
+                    case "a":
+                        checkAnswer(0, sender);
+                        break;
 
-                case "ans":
-                    System.out.println("ans");
+                    case "b":
+                        checkAnswer(1, sender);
+                        break;
 
-                    switch(packetData[1]) {
-                        case "a":
-                            checkAnswer(0);
-                            break;
-                        case "b":
-                            checkAnswer(1);
-                            break;
-                        case "c":
-                            checkAnswer(2);
-                            break;
-                        case "d":
-                            checkAnswer(3);
-                            break;
-                    }
-                    break;
+                    case "c":
+                        checkAnswer(2, sender);
+                        break;
 
-                default:
-                    break;
+                    case "d":
+                        checkAnswer(3, sender);
+                        break;
+                }
+                break;
 
+            default:
+                break;
+        }
+    }
+
+
+
+    public void checkAnswer(int choice, ClientHandler sender) throws IOException {
+
+        if(currentQuestion == null) {
+            sender.send("no question");
+            return;
+        }
+
+
+
+
+            System.out.println("check answer");
+            if (questionBank.getCurrentQuestion().checkAnswer(choice)) {
+                sender.send("Correct!");
+            } else {
+                sender.send("Wrong!");
             }
 
-        }
 
 
     }
 
 
+    public void sendNewQuestion() throws IOException {
+        questionBank.getNewQuestion();
+        String questionData = questionBank.getCurrentQuestion().getQuestionData();
 
-    public void checkAnswer(int choice){
-        try {
-            System.out.println("check answer");
-            if (questionBank.getCurrentQuestion().checkAnswer(choice)) {
-                player1Handler.send("Correct");
-                player1Handler.send("Correct");
-            } else {
-                player1Handler.send("False");
-                player1Handler.send("False");
-            }
-
-        }catch (Exception e){
-
+        Packet packet = new Packet("nwq",questionData);
+        if(player1Handler != null) {
+            player1Handler.send(packet.getPacketData());
         }
+        if(player2Handler != null) {
+            player2Handler.send(packet.getPacketData());
+        }
+
+
 
 
     }

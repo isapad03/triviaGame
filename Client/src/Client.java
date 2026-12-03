@@ -77,7 +77,7 @@ private gameUI ui;
     public void processMessage(String message) {
 
         System.out.println(message);
-        packetData = message.split(",",2);
+        packetData = message.split(",",3);
             System.out.println(packetData[0]);
    if(packetData[0].equals("nwq") && packetData.length > 1){
        System.out.println("Question recieved");

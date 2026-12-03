@@ -3,19 +3,23 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
+import java.security.cert.TrustAnchor;
+
 public class ClientHandler implements Runnable {
 
     private final Socket socket;
     private final int playerID;
+    private final TriviaServer server;
     private BufferedReader in;
     private PrintWriter out;
     private volatile boolean connected;
     private questionBank questionBank = new questionBank();
     private volatile String message;
 
-    public ClientHandler(Socket socket, int playerID) throws IOException {
+    public ClientHandler(Socket socket, int playerID, TriviaServer server) throws IOException {
         this.socket = socket;
         this.playerID = playerID;
+        this.server = server;
         InputStreamReader isr = new InputStreamReader(socket.getInputStream());
         in = new BufferedReader(isr);
         out = new PrintWriter(socket.getOutputStream(), true);
@@ -57,6 +61,8 @@ public class ClientHandler implements Runnable {
     void processMessage(String message) throws IOException {
         this.message = message.toLowerCase().trim();
         System.out.println("Received message: " + message);
+
+        server.processMessage(this.message,this);
 /*
         String[] packetData = message.split(",",3);
         String command = packetData[0];
@@ -127,16 +133,7 @@ public class ClientHandler implements Runnable {
     }
 
 
-    public void sendNewQuestion() throws IOException {
-        questionBank.getNewQuestion();
-        String questionData = questionBank.getCurrentQuestion().getQuestionData();
 
-        Packet packet = new Packet("nwq",questionData);
-        out.println(packet.getPacketData());
-
-
-
-    }
 
 
 /*
