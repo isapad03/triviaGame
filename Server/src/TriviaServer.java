@@ -135,6 +135,7 @@ public class TriviaServer {
 
     public void checkAnswer(int choice, ClientHandler sender) throws IOException {
 
+
         if(currentQuestion == null) {
             sender.send("no question");
             return;
@@ -156,7 +157,8 @@ public class TriviaServer {
 
 
     public void sendNewQuestion() throws IOException {
-        questionBank.getNewQuestion();
+       currentQuestion =  questionBank.getNewQuestion();
+
         String questionData = questionBank.getCurrentQuestion().getQuestionData();
 
         Packet packet = new Packet("nwq",questionData);
