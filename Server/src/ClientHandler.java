@@ -34,7 +34,7 @@ public class ClientHandler implements Runnable {
                     break;
                 }
 
-                processMessage();
+                processMessage(message);
             }
 
 
@@ -54,8 +54,8 @@ public class ClientHandler implements Runnable {
     }
 
 
-    void processMessage() throws IOException {
-        message = message.toLowerCase().trim();
+    void processMessage(String message) throws IOException {
+        this.message = message.toLowerCase().trim();
 /*
         String[] packetData = message.split(",",3);
         String command = packetData[0];
