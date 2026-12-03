@@ -103,10 +103,10 @@ public class gameUI extends Application {
             }
         });
 
-        optionA.setOnAction(e -> game.sendMessage("ans","A"));
-        optionB.setOnAction(e -> game.sendMessage("ans","B"));
-        optionC.setOnAction(e -> game.sendMessage("ans","C"));
-        optionD.setOnAction(e -> game.sendMessage("ans","D"));
+        optionA.setOnAction(e -> answerQuestion("A"));
+        optionB.setOnAction(e -> answerQuestion("B"));
+        optionC.setOnAction(e -> answerQuestion("C"));
+        optionD.setOnAction(e -> answerQuestion("D"));
         answerButton.setOnAction(e -> {game.sendMessage("nwq");});
 
         Button menuButton = new Button("Main Menu");
@@ -116,8 +116,8 @@ public class gameUI extends Application {
                 optionA,
                 optionB,
                 optionC,
-                optionD,
-                answerButton
+                optionD
+               // answerButton
         );
 
         panel.getChildren().addAll(
@@ -138,6 +138,11 @@ public class gameUI extends Application {
     // Set the current question
     public void setQuestion(String questionData) {
 
+
+
+
+
+
 String[] questionDataArr = questionData.split("\\|",-1);
 System.out.println("Processed");
             System.out.println(questionDataArr);
@@ -151,6 +156,29 @@ System.out.println("Processed");
 
         }
     }
+
+
+    public void showWinner(String winner){
+
+        optionA.setDisable(true);
+        optionB.setDisable(true);
+        optionC.setDisable(true);
+        optionD.setDisable(true);
+        optionA.setText("A:");
+        optionB.setText("B:");
+        optionC.setText("C:");
+        optionD.setText("D:");
+        question.setText(winner);
+    }
+
+    public void answerQuestion(String choice){
+
+game.sendMessage("ans",choice);
+game.sendMessage("nwq");
+    }
+
+
+
 
     // Update question and answer choices
     private void updateQuestion() {

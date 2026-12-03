@@ -83,7 +83,12 @@ private gameUI ui;
        System.out.println("Question recieved");
        Platform.runLater(()->{ ui.setQuestion(packetData[1]);
        });
+   }else if(packetData[0].equals("win") && packetData.length > 1){
+       ui.showWinner(packetData[1]);
+
    }
+
+
 
 
     }

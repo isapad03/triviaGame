@@ -9,7 +9,7 @@ public class TriviaServer {
     private ClientHandler player1Handler;
     private ClientHandler player2Handler;
     private volatile boolean running;
-
+    private int questionsAnswered = 0;
     private Question currentQuestion;
     private questionBank questionBank = new questionBank();
 
@@ -147,13 +147,32 @@ public class TriviaServer {
             System.out.println("check answer");
             if (questionBank.getCurrentQuestion().checkAnswer(choice)) {
                 sender.send("Correct!");
+                sender.addPoints(10);
             } else {
                 sender.send("Wrong!");
             }
 
 
+questionsAnswered++;
+            if(questionsAnswered == 10) {choseWinner();}
 
     }
+
+
+    public void choseWinner() throws IOException {
+       if(player1Handler == null || player2Handler == null) {
+           if(player1Handler.getPoints() > player2Handler.getPoints()) {
+               Packet packet = new Packet("win","Player 1 won!");
+               sendtoBoth(packet.getPacketData());
+           }else{
+               Packet packet = new Packet("win","Player 2 won!");
+               sendtoBoth(packet.getPacketData());
+           }
+       }
+
+    }
+
+
 
 
     public void sendNewQuestion() throws IOException {
@@ -172,6 +191,12 @@ public class TriviaServer {
 
 
 
+    }
+
+
+    public void sendtoBoth(String message) throws IOException {
+        player1Handler.send(message);
+        player2Handler.send(message);
     }
 
 }
