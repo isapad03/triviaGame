@@ -49,6 +49,7 @@ public class TriviaServer {
 
             Socket socket = serverSocket.accept();
             newConnection(socket);
+            processMessage();
 
         }
     }

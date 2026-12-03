@@ -50,12 +50,13 @@ public class ClientHandler implements Runnable {
 
 
     public String getMessage() {
-        return message;
+        return this.message;
     }
 
 
     void processMessage(String message) throws IOException {
         this.message = message.toLowerCase().trim();
+        System.out.println("Received message: " + message);
 /*
         String[] packetData = message.split(",",3);
         String command = packetData[0];
