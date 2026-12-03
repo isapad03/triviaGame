@@ -143,8 +143,11 @@ public class TriviaServer {
 
 
 
+        if(questionsAnswered >= 3) {choseWinner();
+        return;
+        }
 
-            System.out.println("check answer");
+            System.out.println("check answer:" + questionsAnswered);
             if (questionBank.getCurrentQuestion().checkAnswer(choice)) {
                 sender.send("Correct!");
                 sender.addPoints(10);
@@ -152,9 +155,8 @@ public class TriviaServer {
                 sender.send("Wrong!");
             }
 
+        questionsAnswered++;
 
-questionsAnswered++;
-            if(questionsAnswered == 10) {choseWinner();}
 
     }
 
