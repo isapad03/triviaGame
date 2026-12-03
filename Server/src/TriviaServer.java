@@ -81,47 +81,52 @@ public class TriviaServer {
 
     void processMessage( ) throws IOException {
         String message = player1Handler.getMessage();
-        message = message.toLowerCase().trim();
+        if(message != null) {
+            message = message.toLowerCase().trim();
 
-        String[] packetData = message.split(",",3);
-        String command = packetData[0];
+            String[] packetData = message.split(",",3);
+            String command = packetData[0];
 
-        System.out.println("Message: " + message);
+            System.out.println("Message: " + message);
 
-        switch (command) {
-            case "hello":
-                System.out.println("hello");
-                break;
+            switch (command) {
+                case "hello":
+                    System.out.println("hello");
+                    break;
 
-            case "nwq":
-                System.out.println("nwq");
-                player1Handler.sendNewQuestion();
-                player2Handler.sendNewQuestion();
-                break;
+                case "nwq":
+                    System.out.println("nwq");
+                    player1Handler.sendNewQuestion();
+                    player2Handler.sendNewQuestion();
+                    break;
 
-            case "ans":
-                System.out.println("ans");
+                case "ans":
+                    System.out.println("ans");
 
-                switch(packetData[1]) {
-                    case "a":
-                        checkAnswer(0);
-                        break;
-                    case "b":
-                        checkAnswer(1);
-                        break;
-                    case "c":
-                        checkAnswer(2);
-                        break;
-                    case "d":
-                        checkAnswer(3);
-                        break;
-                }
-                break;
+                    switch(packetData[1]) {
+                        case "a":
+                            checkAnswer(0);
+                            break;
+                        case "b":
+                            checkAnswer(1);
+                            break;
+                        case "c":
+                            checkAnswer(2);
+                            break;
+                        case "d":
+                            checkAnswer(3);
+                            break;
+                    }
+                    break;
 
-            default:
-                break;
+                default:
+                    break;
+
+            }
 
         }
+
+
     }
 
 
