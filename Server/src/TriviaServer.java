@@ -55,7 +55,7 @@ public class TriviaServer {
     }
 
 
-    public void newConnection(Socket socket) throws IOException {
+    public synchronized void newConnection(Socket socket) throws IOException {
         if(player1Handler == null) {
             player1Handler = new ClientHandler(socket,0,this);
             Thread p1Thread = new Thread(player1Handler);
@@ -161,6 +161,17 @@ public class TriviaServer {
 
     }
 
+
+    public synchronized void removePlayer(ClientHandler player) {
+
+        if(player1Handler == player) {
+            player1Handler = null;
+            System.out.println("Removing player 1");
+        }else if(player2Handler == player) {
+            player2Handler = null;
+            System.out.println("Removing player 2");
+        }
+    }
 
     public void choseWinner() throws IOException {
        if(player1Handler == null || player2Handler == null) {

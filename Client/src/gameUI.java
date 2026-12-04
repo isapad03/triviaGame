@@ -113,7 +113,7 @@ public class gameUI extends Application {
         optionB.setOnAction(e -> answerQuestion("B"));
         optionC.setOnAction(e -> answerQuestion("C"));
         optionD.setOnAction(e -> answerQuestion("D"));
-        answerButton.setOnAction(e -> {game.sendMessage("nwq");});
+        answerButton.setOnAction(e -> {nextQuestion();});
 
         Button menuButton = new Button("Main Menu");
         menuButton.setOnAction(e -> showScreen(buildMainScreen()));
@@ -185,7 +185,13 @@ currentGuess = choice;
     }
 
 
-
+public void nextQuestion(){
+        game.sendMessage("nwq");
+        optionA.setStyle("");
+        optionB.setStyle("");
+        optionC.setStyle("");
+        optionD.setStyle("");
+}
 
     // Update question and answer choices
     private void updateQuestion() {

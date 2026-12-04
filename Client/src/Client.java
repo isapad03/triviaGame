@@ -88,7 +88,8 @@ private gameUI ui;
 
    }else if(packetData[0].equals("ans")){
 
-       ui.displayResult(packetData[1]);
+       Platform.runLater(()->{ui.displayResult(packetData[1]);});
+
 
    }
 

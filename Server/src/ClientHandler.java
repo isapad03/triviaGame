@@ -127,11 +127,12 @@ public int getPoints(){
         }
 
         try{
-            in.close();
-            out.close();
+
             socket.close();
         }catch (IOException e) {
 
+        }finally{
+            server.removePlayer(this);
         }
         connected = false;
         System.out.println("Disconnected");
