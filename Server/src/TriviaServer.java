@@ -107,8 +107,8 @@ public class TriviaServer {
                 break;
 
             case "nwq":
-                if (!roundEnded && currentQuestion == null ||
-                        (answered[0] && answered[1])) {
+                if (!roundEnded && (currentQuestion == null ||
+                        (answered[0] && answered[1]))) {
 
                     sendNewQuestion();
                 }
@@ -170,7 +170,7 @@ public class TriviaServer {
 
         sender.send(packet.getPacketData());
 
-        questionsAnswered++;
+
 
         if (answered[0] && answered[1]) {
             questionsAnswered++;
@@ -251,6 +251,23 @@ public class TriviaServer {
     }
 
     public synchronized void restoreGameState(ClientHandler player, int playerID) throws IOException {
+        if (roundEnded) {
+
+            String winner;
+
+            if (scores[0] > scores[1]) {
+                winner = "Player 1 won!";
+            } else if (scores[1] > scores[0]) {
+                winner = "Player 2 won!";
+            } else {
+                winner = "Tie!";
+            }
+
+            Packet packet = new Packet("win", winner);
+            player.send(packet.getPacketData());
+
+            return;
+        }
 
         if (currentQuestion != null) {
             Packet questionPacket = new Packet(

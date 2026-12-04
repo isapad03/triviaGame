@@ -173,11 +173,13 @@ System.out.println("Processed");
         optionB.setDisable(true);
         optionC.setDisable(true);
         optionD.setDisable(true);
+        answerButton.setDisable(true);
         optionA.setText("A:");
         optionB.setText("B:");
         optionC.setText("C:");
         optionD.setText("D:");
         question.setText(winner);
+
     }
 
     public void answerQuestion(String choice){
@@ -195,7 +197,7 @@ currentGuess = choice;
 
 public void nextQuestion(){
         game.sendMessage("nwq");
-    
+
 }
 
     // Update question and answer choices
