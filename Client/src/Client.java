@@ -88,6 +88,12 @@ private gameUI ui;
         String command = message.substring(0, firstComma);
         String data = message.substring(firstComma + 1, lastComma);
 
+
+        if(command.equals("wai")){
+            System.out.println("Wait message");
+            Platform.runLater(() -> {ui.showWaitMessage();
+            });
+        }
         Platform.runLater(() -> {
 
             switch (command) {
