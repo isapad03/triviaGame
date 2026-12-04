@@ -140,7 +140,9 @@ public int getPoints(){
     }
 
 
-
+public int getPlayerID(){
+        return playerID;
+}
 
 
 /*

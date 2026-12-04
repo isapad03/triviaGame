@@ -271,5 +271,32 @@ public void displayResult(String response) {
 
 }
 
+    public void restoreGameState(String[] state) {
+
+        int score1 = Integer.parseInt(state[0]);
+        int score2 = Integer.parseInt(state[1]);
+        int selectedAnswer = Integer.parseInt(state[2]);
+        boolean answered = Boolean.parseBoolean(state[3]);
+        int round = Integer.parseInt(state[4]);
+        boolean roundEnded = Boolean.parseBoolean(state[5]);
+
+        Button[] buttons = {
+                optionA, optionB, optionC, optionD
+        };
+
+        for (Button button : buttons) {
+            button.setStyle("");
+            button.setDisable(answered || roundEnded);
+        }
+
+        if (selectedAnswer >= 0 && selectedAnswer < 4) {
+            buttons[selectedAnswer].setStyle(
+                    "-fx-background-color: yellow;"
+            );
+        }
+
+        // Update your score and round labels here.
+    }
+
 
 }

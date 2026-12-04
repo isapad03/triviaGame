@@ -12,6 +12,12 @@ public class TriviaServer {
     private int questionsAnswered = 0;
     private Question currentQuestion;
     private questionBank questionBank = new questionBank();
+    private int[] scores = {0, 0};
+    private int[] answers = {-1, -1};
+    private boolean[] answered = {false, false};
+
+    private int round = 0;
+    private boolean roundEnded = false;
 
 
 
@@ -55,25 +61,30 @@ public class TriviaServer {
     }
 
 
-    public synchronized void newConnection(Socket socket) throws IOException {
-        if(player1Handler == null) {
-            player1Handler = new ClientHandler(socket,0,this);
+    public synchronized void newConnection(Socket socket)
+            throws IOException {
+
+        if (player1Handler == null) {
+
+            player1Handler = new ClientHandler(socket, 0, this);
+
             Thread p1Thread = new Thread(player1Handler);
             p1Thread.start();
-            player1Handler.send("Welcome player 1!");
-            System.out.println("New connection established!");
-        } else if(player2Handler == null) {
-            player2Handler = new ClientHandler(socket,1,this);
+
+            restoreGameState(player1Handler, 0);
+
+        } else if (player2Handler == null) {
+
+            player2Handler = new ClientHandler(socket, 1, this);
+
             Thread p2Thread = new Thread(player2Handler);
             p2Thread.start();
-            player2Handler.send("Welcome player 2!");
-            System.out.println("New connection established!");
-        }else{
-            System.out.println("Connection already established!");
+
+            restoreGameState(player2Handler, 1);
+
+        } else {
             socket.close();
         }
-
-
     }
 
 
@@ -133,7 +144,19 @@ public class TriviaServer {
 
 
 
-    public void checkAnswer(int choice, ClientHandler sender) throws IOException {
+    public synchronized void checkAnswer(int choice, ClientHandler sender) throws IOException {
+        int playerID = sender.getPlayerID();
+        if (currentQuestion == null || roundEnded ||
+                answered[playerID]) {
+            return;
+        }
+
+        answered[playerID] = true;
+        answers[playerID] = choice;
+
+        if (currentQuestion.checkAnswer(choice)) {
+            scores[playerID]++;
+        }
 
 
         if(currentQuestion == null) {
@@ -192,6 +215,13 @@ public class TriviaServer {
     public void sendNewQuestion() throws IOException {
        currentQuestion =  questionBank.getNewQuestion();
 
+       round ++;
+       roundEnded = false;
+       answered[0] = false;
+       answered[1] = false;
+       answers[0] = -1;
+       answers[1] = -1;
+
         String questionData = questionBank.getCurrentQuestion().getQuestionData();
 
         Packet packet = new Packet("nwq",questionData);
@@ -211,6 +241,30 @@ public class TriviaServer {
     public void sendtoBoth(String message) throws IOException {
         player1Handler.send(message);
         player2Handler.send(message);
+    }
+
+    public synchronized void restoreGameState(
+            ClientHandler player, int playerID) throws IOException {
+
+        if (currentQuestion != null) {
+            Packet questionPacket = new Packet(
+                    "nwq", currentQuestion.getQuestionData()
+            );
+
+            player.send(questionPacket.getPacketData());
+        }
+
+        String stateData =
+                scores[0] + "|" +
+                        scores[1] + "|" +
+                        answers[playerID] + "|" +
+                        answered[playerID] + "|" +
+                        round + "|" +
+                        roundEnded;
+
+        Packet statePacket = new Packet("state", stateData);
+
+        player.send(statePacket.getPacketData());
     }
 
 }

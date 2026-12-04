@@ -83,7 +83,7 @@ private gameUI ui;
        System.out.println("Question recieved");
        Platform.runLater(()->{ ui.setQuestion(packetData[1]);
        });
-   }else if(packetData[0].equals("win") && packetData.length > 1){
+   }else if(packetData[0].equals("win")){
        ui.showWinner(packetData[1]);
 
    }else if(packetData[0].equals("ans")){
@@ -91,6 +91,18 @@ private gameUI ui;
        Platform.runLater(()->{ui.displayResult(packetData[1]);});
 
 
+   }else if (packetData[0].equals("state")) {
+
+       String data = packetData[1];
+
+       // Remove the trailing player ID from the packet
+       data = data.substring(0, data.lastIndexOf(","));
+
+       String[] state = data.split("\\|");
+
+       Platform.runLater(() -> {
+           ui.restoreGameState(state);
+       });
    }
 
 
