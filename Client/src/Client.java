@@ -95,8 +95,7 @@ private gameUI ui;
 
        String data = packetData[1];
 
-       // Remove the trailing player ID from the packet
-       data = data.substring(0, data.lastIndexOf(","));
+     ;
 
        String[] state = data.split("\\|");
 
