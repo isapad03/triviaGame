@@ -39,7 +39,7 @@ public class Question {
     }
 
     public boolean checkAnswer(int x) {
-        System.out.println(answer == x);
+
         return answer == x;
 
 

@@ -74,9 +74,10 @@ public class TriviaServer {
 
             Thread p1Thread = new Thread(player1Handler);
             p1Thread.start();
-                      player1Handler.send("wai");
+
 
             restoreGameState(player1Handler, 0);
+            player1Handler.send("wai");
 
         } else if (player2Handler == null) {
 
@@ -296,7 +297,7 @@ public class TriviaServer {
                         round + "|" +
                         roundEnded;
 
-        Packet statePacket = new Packet("state", stateData);
+        Packet statePacket = new Packet("sta", stateData);
 
         player.send(statePacket.getPacketData());
     }

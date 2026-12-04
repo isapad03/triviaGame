@@ -107,7 +107,9 @@ private gameUI ui;
                     ui.restoreGameState(data.split("\\|"));
                     break;
                 case "wai":
+                    System.out.println("Wait message");
                     ui.showWaitMessage();
+                    break;
 
             }
 
