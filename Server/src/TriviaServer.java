@@ -77,8 +77,10 @@ public class TriviaServer {
 
 
             restoreGameState(player1Handler, 0);
-            Packet p = new Packet("wai");
-            player1Handler.send(p.getPacketData());
+            if(player2Handler == null && !roundEnded) {
+                Packet p = new Packet("wai");
+                player1Handler.send(p.getPacketData());
+            }
 
         } else if (player2Handler == null) {
 

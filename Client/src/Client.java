@@ -89,11 +89,7 @@ private gameUI ui;
         String data = message.substring(firstComma + 1, lastComma);
 
 
-        if(command.equals("wai")){
-            System.out.println("Wait message");
-            Platform.runLater(() -> {ui.showWaitMessage();
-            });
-        }
+
         Platform.runLater(() -> {
 
             switch (command) {
@@ -113,6 +109,7 @@ private gameUI ui;
                     ui.restoreGameState(data.split("\\|"));
                     break;
                 case "wai":
+
                     System.out.println("Wait message");
                     ui.showWaitMessage();
                     break;
