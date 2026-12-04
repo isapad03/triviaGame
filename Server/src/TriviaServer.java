@@ -71,8 +71,10 @@ public class TriviaServer {
 
             player1Handler = new ClientHandler(socket, 0, this);
 
+
             Thread p1Thread = new Thread(player1Handler);
             p1Thread.start();
+                      player1Handler.send("wai");
 
             restoreGameState(player1Handler, 0);
 

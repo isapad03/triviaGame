@@ -103,9 +103,12 @@ private gameUI ui;
                     ui.displayResult(data);
                     break;
 
-                case "state":
+                case "sta":
                     ui.restoreGameState(data.split("\\|"));
                     break;
+                case "wai":
+                    ui.showWaitMessage();
+
             }
 
         });

@@ -165,7 +165,9 @@ System.out.println("Processed");
 
         }
     }
-
+public void showWaitMessage(){
+        question.setText("Waiting for player 2");
+}
 
     public void showWinner(String winner){
         resetButtons();
