@@ -14,7 +14,7 @@ public class ClientHandler implements Runnable {
     private PrintWriter out;
     private volatile boolean connected;
     private volatile String message;
-    private int points;
+
 
     public ClientHandler(Socket socket, int playerID, TriviaServer server) throws IOException {
         this.socket = socket;
@@ -57,13 +57,7 @@ public class ClientHandler implements Runnable {
         return this.message;
     }
 
-public void addPoints(int points){
-        this.points += points;
-}
 
-public int getPoints(){
-        return this.points;
-}
     void processMessage(String message) throws IOException {
         this.message = message.toLowerCase().trim();
         System.out.println("Received message: " + message);

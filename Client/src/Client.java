@@ -14,7 +14,7 @@ public class Client  {
 private BufferedReader in;
 private PrintWriter out;
     private Socket socket;
-private String[] packetData;
+
 private volatile String message;
 private gameUI ui;
    // public static void main(String[] args) {
@@ -77,40 +77,48 @@ private gameUI ui;
     public void processMessage(String message) {
 
         System.out.println(message);
-        packetData = message.split(",",3);
-            System.out.println(packetData[0]);
-   if(packetData[0].equals("nwq") && packetData.length > 1){
-       System.out.println("Question recieved");
-       Platform.runLater(()->{ ui.setQuestion(packetData[1]);
-       });
-   }else if(packetData[0].equals("win")){
-       ui.showWinner(packetData[1]);
 
-   }else if(packetData[0].equals("ans")){
+        int firstComma = message.indexOf(",");
+        int lastComma = message.lastIndexOf(",");
 
-       Platform.runLater(()->{ui.displayResult(packetData[1]);});
+        if (firstComma == -1 || firstComma == lastComma) {
+            return;
+        }
 
+        String command = message.substring(0, firstComma);
+        String data = message.substring(firstComma + 1, lastComma);
 
-   }else if (packetData[0].equals("state")) {
+        Platform.runLater(() -> {
 
-       String data = packetData[1];
+            switch (command) {
+                case "nwq":
+                    ui.setQuestion(data);
+                    break;
 
-     ;
+                case "win":
+                    ui.showWinner(data);
+                    break;
 
-       String[] state = data.split("\\|");
+                case "ans":
+                    ui.displayResult(data);
+                    break;
 
-       Platform.runLater(() -> {
-           ui.restoreGameState(state);
-       });
-   }
+                case "state":
+                    ui.restoreGameState(data.split("\\|"));
+                    break;
+            }
 
-
-
-
+        });
     }
 
 
-
+    public void disconnect() {
+        try {
+            socket.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
 
 }

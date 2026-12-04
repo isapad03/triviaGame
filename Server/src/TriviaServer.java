@@ -107,8 +107,11 @@ public class TriviaServer {
                 break;
 
             case "nwq":
-                System.out.println("nwq");
-                sendNewQuestion();
+                if (currentQuestion == null ||
+                        (answered[0] && answered[1])) {
+
+                    sendNewQuestion();
+                }
                 break;
 
             case "ans":
@@ -144,10 +147,13 @@ public class TriviaServer {
 
 
 
-    public synchronized void checkAnswer(int choice, ClientHandler sender) throws IOException {
+    public synchronized void checkAnswer(int choice, ClientHandler sender)
+            throws IOException {
+
         int playerID = sender.getPlayerID();
+
         if (currentQuestion == null || roundEnded ||
-                answered[playerID]) {
+                answered[playerID] || choice < 0 || choice > 3) {
             return;
         }
 
@@ -155,33 +161,20 @@ public class TriviaServer {
         answers[playerID] = choice;
 
         if (currentQuestion.checkAnswer(choice)) {
-            scores[playerID]++;
+            scores[playerID] += 10;
         }
 
+        Packet packet = new Packet(
+                "ans", currentQuestion.getAnswer()
+        );
 
-        if(currentQuestion == null) {
-            sender.send("no question");
-            return;
-        }
-
-
-
-        if(questionsAnswered >= 3) {choseWinner();
-        return;
-        }
-
-            Packet p = new Packet("ans",questionBank.getCurrentQuestion().getAnswer());
-            System.out.println("check answer:" + questionsAnswered);
-            if (questionBank.getCurrentQuestion().checkAnswer(choice)) {
-                sender.send(p.getPacketData());
-                sender.addPoints(10);
-            } else {
-                sender.send(p.getPacketData());
-            }
+        sender.send(packet.getPacketData());
 
         questionsAnswered++;
 
-
+        if (questionsAnswered >= 3) {
+            choseWinner();
+        }
     }
 
 
@@ -196,17 +189,22 @@ public class TriviaServer {
         }
     }
 
-    public void choseWinner() throws IOException {
-       if(player1Handler == null || player2Handler == null) {
-           if(player1Handler.getPoints() > player2Handler.getPoints()) {
-               Packet packet = new Packet("win","Player 1 won!");
-               sendtoBoth(packet.getPacketData());
-           }else{
-               Packet packet = new Packet("win","Player 2 won!");
-               sendtoBoth(packet.getPacketData());
-           }
-       }
+    public synchronized void choseWinner() throws IOException {
 
+        String winner;
+
+        if (scores[0] > scores[1]) {
+            winner = "Player 1 won!";
+        } else if (scores[1] > scores[0]) {
+            winner = "Player 2 won!";
+        } else {
+            winner = "Tie!";
+        }
+
+        roundEnded = true;
+
+        Packet packet = new Packet("win", winner);
+        sendtoBoth(packet.getPacketData());
     }
 
 
@@ -239,12 +237,16 @@ public class TriviaServer {
 
 
     public void sendtoBoth(String message) throws IOException {
-        player1Handler.send(message);
-        player2Handler.send(message);
+        if(player1Handler != null) {
+            player1Handler.send(message);
+        }
+        if(player2Handler != null) {
+            player2Handler.send(message);
+        }
+
     }
 
-    public synchronized void restoreGameState(
-            ClientHandler player, int playerID) throws IOException {
+    public synchronized void restoreGameState(ClientHandler player, int playerID) throws IOException {
 
         if (currentQuestion != null) {
             Packet questionPacket = new Packet(

@@ -33,4 +33,12 @@ public void connectServer(String ip,gameUI ui){
 
 }
 
+    public void disconnectServer() {
+
+        if (network != null) {
+            network.disconnect();
+            network = null;
+        }
+    }
+
 }

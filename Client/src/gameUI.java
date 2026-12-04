@@ -116,8 +116,10 @@ public class gameUI extends Application {
         answerButton.setOnAction(e -> {nextQuestion();});
 
         Button menuButton = new Button("Main Menu");
-        menuButton.setOnAction(e -> showScreen(buildMainScreen()));
-
+        menuButton.setOnAction(e -> {
+            game.disconnectServer();
+            showScreen(buildMainScreen());
+        });
         answerBox.getChildren().addAll(
                 optionA,
                 optionB,
@@ -145,6 +147,7 @@ public class gameUI extends Application {
     public void setQuestion(String questionData) {
 
 
+        resetButtons();
 
 
 
@@ -233,7 +236,7 @@ public void nextQuestion(){
 
 public void displayResult(String response) {
 
-        if(currentGuess.equals(response)){
+        if(currentGuess.equals(currentGuess)){
             question.setText("Correct!");
         }else{
             question.setText("Incorrect");
@@ -295,8 +298,27 @@ public void displayResult(String response) {
             );
         }
 
-        // Update your score and round labels here.
+
     }
 
+    public void resetButtons() {
 
+        Button[] buttons = {
+                optionA, optionB, optionC, optionD
+        };
+
+        for (Button button : buttons) {
+            button.setStyle("");
+            button.setDisable(false);
+        }
+
+        currentGuess = null;
+    }
+
+    @Override
+    public void stop() {
+        if (game != null) {
+            game.disconnectServer();
+        }
+    }
 }
