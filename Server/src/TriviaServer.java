@@ -40,12 +40,15 @@ public class TriviaServer {
         Thread connection = new Thread(() -> {
             try {
                 connectClients();
+
+
             } catch (IOException e) {
                 e.printStackTrace();
 
             }
         });
         connection.start();
+
 
     }
 
@@ -84,6 +87,12 @@ public class TriviaServer {
 
         } else {
             socket.close();
+        }
+
+        if (player1Handler != null && player2Handler != null
+                && currentQuestion == null && !roundEnded) {
+
+            sendNewQuestion();
         }
     }
 

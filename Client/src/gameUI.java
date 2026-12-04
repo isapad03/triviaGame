@@ -168,7 +168,7 @@ System.out.println("Processed");
 
 
     public void showWinner(String winner){
-
+        resetButtons();
         optionA.setDisable(true);
         optionB.setDisable(true);
         optionC.setDisable(true);
