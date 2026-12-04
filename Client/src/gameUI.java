@@ -182,6 +182,11 @@ System.out.println("Processed");
 
     public void answerQuestion(String choice){
 
+        optionA.setDisable(true);
+        optionB.setDisable(true);
+        optionC.setDisable(true);
+        optionD.setDisable(true);
+
 game.sendMessage("ans",choice);
 currentGuess = choice;
 
@@ -190,10 +195,7 @@ currentGuess = choice;
 
 public void nextQuestion(){
         game.sendMessage("nwq");
-        optionA.setStyle("");
-        optionB.setStyle("");
-        optionC.setStyle("");
-        optionD.setStyle("");
+    
 }
 
     // Update question and answer choices
@@ -236,7 +238,7 @@ public void nextQuestion(){
 
 public void displayResult(String response) {
 
-        if(currentGuess.equals(currentGuess)){
+        if(response.equals(currentGuess)){
             question.setText("Correct!");
         }else{
             question.setText("Incorrect");
@@ -296,6 +298,11 @@ public void displayResult(String response) {
             buttons[selectedAnswer].setStyle(
                     "-fx-background-color: yellow;"
             );
+
+            currentGuess = String.valueOf((char) ('A' + selectedAnswer));
+
+        } else {
+            currentGuess = null;
         }
 
 

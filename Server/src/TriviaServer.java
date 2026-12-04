@@ -107,7 +107,7 @@ public class TriviaServer {
                 break;
 
             case "nwq":
-                if (currentQuestion == null ||
+                if (!roundEnded && currentQuestion == null ||
                         (answered[0] && answered[1])) {
 
                     sendNewQuestion();
@@ -172,8 +172,12 @@ public class TriviaServer {
 
         questionsAnswered++;
 
-        if (questionsAnswered >= 3) {
-            choseWinner();
+        if (answered[0] && answered[1]) {
+            questionsAnswered++;
+
+            if (questionsAnswered >= 3) {
+                choseWinner();
+            }
         }
     }
 
