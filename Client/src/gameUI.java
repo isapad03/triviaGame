@@ -3,10 +3,15 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.layout.*;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.stage.Stage;
+
+import java.awt.*;
 
 public class gameUI extends Application {
 
@@ -29,6 +34,7 @@ public class gameUI extends Application {
     protected Question q;
     protected int response;
     protected String serverIP;
+    protected String currentGuess;
 
 
     @Override
@@ -86,7 +92,7 @@ public class gameUI extends Application {
         optionB = new Button("B: ");
         optionC = new Button("C: ");
         optionD = new Button("D: ");
-        answerButton = new Button("Answer");
+        answerButton = new Button("Next Question");
 
 
         question.setWrapText(true);
@@ -116,8 +122,8 @@ public class gameUI extends Application {
                 optionA,
                 optionB,
                 optionC,
-                optionD
-               // answerButton
+                optionD,
+                answerButton
         );
 
         panel.getChildren().addAll(
@@ -174,7 +180,8 @@ System.out.println("Processed");
     public void answerQuestion(String choice){
 
 game.sendMessage("ans",choice);
-game.sendMessage("nwq");
+currentGuess = choice;
+
     }
 
 
@@ -218,7 +225,45 @@ game.sendMessage("nwq");
 
 
 
+public void displayResult(String response) {
 
+        if(currentGuess.equals(response)){
+            question.setText("Correct!");
+        }else{
+            question.setText("Incorrect");
+        }
+
+
+        switch(response){
+            case "A":
+                optionA.setStyle("-fx-background-color: green;");
+                optionB.setStyle("-fx-background-color: red;");
+                optionC.setStyle("-fx-background-color: red;");
+                optionD.setStyle("-fx-background-color: red;");
+                break;
+                case "B":
+                    optionA.setStyle("-fx-background-color: red;");
+                    optionB.setStyle("-fx-background-color: green;");
+                    optionC.setStyle("-fx-background-color: red;");
+                    optionD.setStyle("-fx-background-color: red;");
+                    break;
+                    case "C":
+                        optionA.setStyle("-fx-background-color: red;");
+                        optionB.setStyle("-fx-background-color: red;");
+                        optionC.setStyle("-fx-background-color: green;");
+                        optionD.setStyle("-fx-background-color: red;");
+                        break;
+                        case "D":
+                            optionA.setStyle("-fx-background-color: red;");
+                            optionB.setStyle("-fx-background-color: red;");
+                            optionC.setStyle("-fx-background-color: red;");
+                            optionD.setStyle("-fx-background-color: green;");
+                            break;
+        }
+
+
+
+}
 
 
 }

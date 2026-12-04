@@ -147,12 +147,13 @@ public class TriviaServer {
         return;
         }
 
+            Packet p = new Packet("ans",questionBank.getCurrentQuestion().getAnswer());
             System.out.println("check answer:" + questionsAnswered);
             if (questionBank.getCurrentQuestion().checkAnswer(choice)) {
-                sender.send("Correct!");
+                sender.send(p.getPacketData());
                 sender.addPoints(10);
             } else {
-                sender.send("Wrong!");
+                sender.send(p.getPacketData());
             }
 
         questionsAnswered++;

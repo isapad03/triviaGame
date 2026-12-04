@@ -86,6 +86,10 @@ private gameUI ui;
    }else if(packetData[0].equals("win") && packetData.length > 1){
        ui.showWinner(packetData[1]);
 
+   }else if(packetData[0].equals("ans")){
+
+       ui.displayResult(packetData[1]);
+
    }
 
 
